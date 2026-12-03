@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WuwaGoods 사용 가이드 · User guide</title>
+<meta name="description" content="WuwaGoods 사용 가이드 · User guide · 使い方ガイド · 使用指南">
+<meta name="theme-color" content="#B8860B">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function () {
+  var langs = ['ko', 'en', 'ja', 'zh'];
+  function pick(v) {
+    if (!v) return null;
+    v = String(v).toLowerCase();
+    if (v.indexOf('zh') === 0) return 'zh';
+    v = v.slice(0, 2);
+    return langs.indexOf(v) >= 0 ? v : null;
+  }
+  var q = pick(new URLSearchParams(location.search).get('lang'));
+  var saved = null;
+  try { saved = pick(localStorage.getItem('lang')); } catch (e) {}
+  var nav = null, list = navigator.languages || [navigator.language];
+  for (var i = 0; i < list.length && !nav; i++) nav = pick(list[i]);
+  var lang = q || saved || nav || 'en';
+  location.replace('/' + lang + '/' + location.hash);
+})();
+</script>
+</head>
+<body>
+<main class="pick">
+<h1>WuwaGoods</h1>
+<p><a href="/ko/">한국어</a> · <a href="/en/">English</a> · <a href="/ja/">日本語</a> · <a href="/zh/">简体中文</a></p>
+</main>
+</body>
+</html>
